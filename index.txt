@@ -50,14 +50,21 @@ for (let i = 0; i < questionsList.length; i++) {
 		}
 
 		//valid minimum age of interest
-		if (i === 3 && (isNaN(answer) || Number(answer) < 18)) {
-			console.log("The minimum valid age has to be grater than 18");
-			continue;
+		if (i === 3) {
+
+			 if (isNaN(answer) || Number(answer) < 18) {
+				console.log("The minimum valid age has to be grater than 18");
+				continue;
+			 }
 		}
 
 		//valid maximum age of interest
-		if (i === 4 && (isNaN(answer) || Number(answer) < 18)) {
-			console.log("The maximum valid age has to be grater than 18");
+		if (i === 4) {
+
+			if (isNaN(answer) || Number(answer) < 18) {
+				console.log("The maximum valid age has to be grater than 18");
+				continue;
+			}
 
 			if (i === 4 && Number(answer) < profile.min_age_interest) {
 				console.log("The maximum valid age can't be less than the minimum age");
@@ -113,18 +120,28 @@ const potentialMatches = [];
 //loop that iterates on the mockData array
 for (const candidate of mockData) {
 	// console.log(candidate);
-
 	//age interest
-	const ageMatches =
-		candidate.age > profile.min_age_interest &&
+	let ageMatches = false;
+	if (profile.min_age_interest <= profile.max_age_interest) {
+		ageMatches =
+		candidate.age >= profile.min_age_interest &&
 		candidate.age <= profile.max_age_interest &&
-		profile.age > candidate.min_age_interest &&
+		profile.age >= candidate.min_age_interest &&
 		profile.age <= candidate.max_age_interest;
+	}
+		
+	if (profile.min_age_interest > profile.max_age_interest) {
+		ageMatches =
+		candidate.age >= profile.min_age_interest &&
+		candidate.age <= profile.max_age_interest &&
+		profile.age >= candidate.min_age_interest &&
+		profile.age <= candidate.max_age_interest;
+	}
 
 	//gender math interest
 	const genderMatches =
-		(profile.gender_interest === "x" || profile.gender_interest === candidate.gender) &&
-		(candidate.gender_interest === "x" ||candidate.gender_interest === profile.gender);
+		(profile.gender_interest === "X" || profile.gender_interest === candidate.gender) &&
+		(candidate.gender_interest === "X" ||candidate.gender_interest === profile.gender);
 
 	//check location
 	const locationMatches =
@@ -134,13 +151,15 @@ for (const candidate of mockData) {
 		potentialMatches.push(candidate);
 }
 
-console.log("========================================================================");
+console.log(
+	"========================================================================",
+);
 //potential matches display
 if (potentialMatches.length > 0) {
 	for (let i = 0; i < potentialMatches.length; i++) {
 		const match = potentialMatches[i];
+		console.log(`First name: ${match.first_name} \nLast name: ${match.last_name} \nAge: ${match.age} \nLocation: ${match.location}`);
 	}
-	console.log(`First name: ${match.first_name} \nLast name: ${match.last_name} \nAge: ${match.age} \nLocation: ${match.location}`);
 } else {
 	console.log("There are not matches found");
 }
